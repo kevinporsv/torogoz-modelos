@@ -1,0 +1,18 @@
+name: Copiar a Hugging Face
+on:
+  push:
+    branches: [main]
+permissions:
+  contents: read
+concurrency: { group: hf, cancel-in-progress: false }
+jobs:
+  copiar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install -q "huggingface_hub>=0.26"
+      - run: python herramientas/subir_hf.py
+        env:
+          HF_TOKEN: ${{ secrets.HF_TOKEN }}
