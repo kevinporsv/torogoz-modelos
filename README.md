@@ -14,4 +14,18 @@ Modelos de IA que usan las apps de Torogoz Studio (Documenta y las que vengan). 
 |---|---|---|---|
 | `uvdoc` | Alisar hojas onduladas, arrugadas o curvas. Devuelve una malla de aplanado que se aplica a la foto en resolución completa. Exportado con `uvdoc/export_uvdoc.py` desde [UVDoc](https://github.com/tanguymagne/UVDoc). | 31 MB | MIT (ver `uvdoc/LICENSE.txt`) |
 
+## Código para las apps
+
+`android/ModelStore.kt`: descarga, verifica el SHA-256, guarda y borra modelos. Se copia a la app, se cambia la primera línea (`package`) y se crea con el catálogo de esa app:
+
+```kotlin
+val modelos = ModelStore(context, mapOf(
+    "uvdoc" to ModelStore.Modelo("Alisar hojas con IA", "uvdoc/uvdoc_grid.onnx", "<sha256>", <bytes>L)
+))
+modelos.descargar("uvdoc") { bajado, total -> /* avance */ }
+val ruta = modelos.ruta("uvdoc") // null si falta descargar
+```
+
+Cada app guarda su propia copia en el teléfono (Android no deja leer los archivos privados de otra app).
+
 Al agregar un modelo: su carpeta con el archivo y la licencia, una entrada en `modelos.json` y una fila aquí.
