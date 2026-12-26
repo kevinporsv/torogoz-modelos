@@ -19,6 +19,7 @@ Modelos de IA que usan las apps de Torogoz Studio (Documenta y las que vengan). 
 | `sam2enc` + `sam2dec` | Seleccionar tocando: tocas un objeto y se selecciona (SAM 2.1 tiny). | 53 + 21 MB | Apache 2.0 |
 | `esrgan` | Mejorar o ampliar fotos, rápido y nítido (Real-ESRGAN). | 5 MB | BSD-3 |
 | `swin2sr` | Ampliar fotos pequeñas con resultado natural (Swin2SR). | 54 MB | Apache 2.0 |
+| `docaligner` | Encuentra las 4 esquinas de un documento en fotos difíciles (mesas con cosas, en la mano). | 83 MB | Apache 2.0 |
 | `uvdoc` | Alisar hojas onduladas, arrugadas o curvas. Devuelve una malla de aplanado que se aplica a la foto en resolución completa. Exportado con `uvdoc/export_uvdoc.py` desde [UVDoc](https://github.com/tanguymagne/UVDoc). | 31 MB | MIT (ver `uvdoc/LICENSE.txt`) |
 
 ## Código para las apps
