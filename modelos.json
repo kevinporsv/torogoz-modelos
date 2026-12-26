@@ -35,6 +35,30 @@
       "entrada": "image float32 [1,3,1024,1024] RGB normalizado ImageNet (media 0.485,0.456,0.406; desv. 0.229,0.224,0.225)",
       "salida": "mask float32 [1,1,1024,1024] en 0..1",
       "motor": "ONNX Runtime 1.26 o más nuevo (usa DeformConv, opset 19)"
+    },
+    "migan": {
+      "nombre": "Borrador mágico, bueno (MI-GAN)",
+      "archivo": "migan/migan_pipeline_v2.onnx",
+      "bytes": 28079181,
+      "sha256": "6f1f3530a1a2324b19752018ce756088b07973cda8d7d890034ace5c8a48c40b",
+      "partes": 1,
+      "licencia": "MIT (Picsart AI Research)",
+      "origen": "https://huggingface.co/andraniksargsyan/migan",
+      "entrada": "image uint8 [1,3,H,W] RGB + mask uint8 [1,1,H,W] (0 = rellenar, 255 = conservar)",
+      "salida": "result uint8 [1,3,H,W]",
+      "notas": "Trae su propio recorte y pegado; rápido, bueno para objetos pequeños."
+    },
+    "lama": {
+      "nombre": "Borrador mágico, máximo (LaMa)",
+      "archivo": "lama/lama_fp32.onnx",
+      "bytes": 208044816,
+      "sha256": "1faef5301d78db7dda502fe59966957ec4b79dd64e16f03ed96913c7a4eb68d6",
+      "partes": 3,
+      "licencia": "Apache 2.0 (big-lama de Samsung AI; exportación ONNX de Carve)",
+      "origen": "https://huggingface.co/Carve/LaMa-ONNX",
+      "entrada": "image float32 [1,3,512,512] RGB 0..1 + mask float32 [1,1,512,512] (1 = rellenar)",
+      "salida": "output float32 [1,3,512,512] en 0..255",
+      "notas": "Opset 17. Recortar alrededor de lo pintado con contexto, llevar a 512 y pegar solo la zona pintada."
     }
   }
 }

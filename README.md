@@ -14,6 +14,8 @@ Modelos de IA que usan las apps de Torogoz Studio (Documenta y las que vengan). 
 |---|---|---|---|
 | `birefnet` | Quitar fondo en máxima calidad (pelo, mallas, bordes finos). Exportado a 768 px con `birefnet/export_birefnet.py` desde [BiRefNet](https://github.com/ZhengPeng7/BiRefNet) lite. Partido en 2 archivos (`.part0`, `.part1`): se descargan y se juntan. Necesita ONNX Runtime 1.26+. | 173 MB | MIT (ver `birefnet/LICENSE.txt`) |
 | `birefnet1024` | Igual que `birefnet` pero a 1024 px: bordes un poco más finos, el doble de tiempo y memoria. También en 2 partes. | 173 MB | MIT |
+| `migan` | Borrador mágico rápido (objetos pequeños). | 28 MB | MIT |
+| `lama` | Borrador mágico de máxima calidad, también zonas grandes. En 3 partes. | 208 MB | Apache 2.0 |
 | `uvdoc` | Alisar hojas onduladas, arrugadas o curvas. Devuelve una malla de aplanado que se aplica a la foto en resolución completa. Exportado con `uvdoc/export_uvdoc.py` desde [UVDoc](https://github.com/tanguymagne/UVDoc). | 31 MB | MIT (ver `uvdoc/LICENSE.txt`) |
 
 ## Código para las apps
