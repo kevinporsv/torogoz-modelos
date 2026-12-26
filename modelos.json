@@ -59,6 +59,30 @@
       "entrada": "image float32 [1,3,512,512] RGB 0..1 + mask float32 [1,1,512,512] (1 = rellenar)",
       "salida": "output float32 [1,3,512,512] en 0..255",
       "notas": "Opset 17. Recortar alrededor de lo pintado con contexto, llevar a 512 y pegar solo la zona pintada."
+    },
+    "sam2enc": {
+      "nombre": "Seleccionar tocando: análisis de la foto (SAM 2.1 tiny, int8)",
+      "archivo": "sam2/sam2_tiny_encoder_int8.onnx",
+      "bytes": 53002795,
+      "sha256": "bb93629d897c07493b3df46b1e40b2a27c9211f0ae623c748c6e801910bd730c",
+      "partes": 1,
+      "licencia": "Apache 2.0 (SAM 2.1 de Meta; exportación ONNX de onnx-community)",
+      "origen": "https://huggingface.co/onnx-community/sam2.1-hiera-tiny-ONNX",
+      "entrada": "pixel_values float32 [1,3,1024,1024] (foto estirada a 1024×1024, normalización ImageNet)",
+      "salida": "image_embeddings.0 [1,32,256,256], .1 [1,64,128,128], .2 [1,256,64,64]",
+      "notas": "Se corre una vez por foto; los toques usan sam2dec."
+    },
+    "sam2dec": {
+      "nombre": "Seleccionar tocando: toques (SAM 2.1 tiny)",
+      "archivo": "sam2/sam2_tiny_decoder.onnx",
+      "bytes": 21162352,
+      "sha256": "63584aef6183aa030df71fcef826fab3a55ab32853c3c075cf3d7cda6d6ca106",
+      "partes": 1,
+      "licencia": "Apache 2.0 (SAM 2.1 de Meta; exportación ONNX de onnx-community)",
+      "origen": "https://huggingface.co/onnx-community/sam2.1-hiera-tiny-ONNX",
+      "entrada": "input_points [1,1,N,2] en px de 1024, input_labels int64 [1,1,N] (1 incluir, 0 excluir), input_boxes [1,0,4], las 3 salidas de sam2enc",
+      "salida": "iou_scores [1,1,3], pred_masks [1,1,3,256,256] (logits)",
+      "notas": "Elegir la máscara más grande entre las de puntaje cercano al mejor (objeto entero)."
     }
   }
 }

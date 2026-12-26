@@ -16,6 +16,7 @@ Modelos de IA que usan las apps de Torogoz Studio (Documenta y las que vengan). 
 | `birefnet1024` | Igual que `birefnet` pero a 1024 px: bordes un poco más finos, el doble de tiempo y memoria. También en 2 partes. | 173 MB | MIT |
 | `migan` | Borrador mágico rápido (objetos pequeños). | 28 MB | MIT |
 | `lama` | Borrador mágico de máxima calidad, también zonas grandes. En 3 partes. | 208 MB | Apache 2.0 |
+| `sam2enc` + `sam2dec` | Seleccionar tocando: tocas un objeto y se selecciona (SAM 2.1 tiny). | 53 + 21 MB | Apache 2.0 |
 | `uvdoc` | Alisar hojas onduladas, arrugadas o curvas. Devuelve una malla de aplanado que se aplica a la foto en resolución completa. Exportado con `uvdoc/export_uvdoc.py` desde [UVDoc](https://github.com/tanguymagne/UVDoc). | 31 MB | MIT (ver `uvdoc/LICENSE.txt`) |
 
 ## Código para las apps
