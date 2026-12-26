@@ -83,6 +83,30 @@
       "entrada": "input_points [1,1,N,2] en px de 1024, input_labels int64 [1,1,N] (1 incluir, 0 excluir), input_boxes [1,0,4], las 3 salidas de sam2enc",
       "salida": "iou_scores [1,1,3], pred_masks [1,1,3,256,256] (logits)",
       "notas": "Elegir la máscara más grande entre las de puntaje cercano al mejor (objeto entero)."
+    },
+    "esrgan": {
+      "nombre": "Mejorar fotos: nítido (Real-ESRGAN general x4v3)",
+      "archivo": "esrgan/realesr_general_x4v3_t128.onnx",
+      "bytes": 4876685,
+      "sha256": "a7cd14832b3fb84623c688c841c41b829ff62873b89bdc89943e6e1a1a8420c1",
+      "partes": 1,
+      "licencia": "BSD-3 (Xintao Wang)",
+      "origen": "https://huggingface.co/TheGuy444/Real-ESRGAN-ONNX",
+      "entrada": "image float32 [1,3,128,128] RGB 0..1 (bloques fijos de 128)",
+      "salida": "upscaled_image [1,3,512,512]",
+      "notas": "Rápido (~14 s por megapíxel de entrada en CPU). Puede inventar detalles: no usar en documentos ni códigos."
+    },
+    "swin2sr": {
+      "nombre": "Mejorar fotos: natural (Swin2SR real-world x4)",
+      "archivo": "swin2sr/swin2sr_realworld_x4.onnx",
+      "bytes": 53827735,
+      "sha256": "987d88b356554161cbb8f67b7a8f4162cad6dc147839c344e3d5142140f25d6f",
+      "partes": 1,
+      "licencia": "Apache 2.0 (Swin2SR)",
+      "origen": "https://huggingface.co/onnx-community/swin2SR-realworld-sr-x4-64-bsrgan-psnr-ONNX",
+      "entrada": "pixel_values float32 [1,3,H,W] RGB 0..1, H y W múltiplos de 16",
+      "salida": "reconstruction [1,3,4H,4W]",
+      "notas": "Más fiel pero lento (~5 min por megapíxel de entrada): solo fotos pequeñas."
     }
   }
 }
