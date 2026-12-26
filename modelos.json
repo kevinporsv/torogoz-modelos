@@ -1,0 +1,16 @@
+{
+  "version": 1,
+  "base": "https://raw.githubusercontent.com/kevinporsv/torogoz-modelos/main/",
+  "modelos": {
+    "uvdoc": {
+      "nombre": "Alisar hojas (UVDoc)",
+      "archivo": "uvdoc/uvdoc_grid.onnx",
+      "bytes": 31600799,
+      "sha256": "9e15ad6fc0a598d4e71e8e4066ef803cfdac5582e5a08e463d075b44e456849c",
+      "version": 1,
+      "licencia": "MIT, © 2023 Tanguy Magne",
+      "entrada": "image float32 [1,3,712,488] RGB 0..1",
+      "salida": "grid float32 [1,2,45,31] en -1..1 (x, y), alineada a las esquinas"
+    }
+  }
+}
