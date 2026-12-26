@@ -33,3 +33,8 @@ val ruta = modelos.ruta("uvdoc") // null si falta descargar
 Cada app guarda su propia copia en el teléfono (Android no deja leer los archivos privados de otra app).
 
 Al agregar un modelo: su carpeta con el archivo y la licencia, una entrada en `modelos.json` y una fila aquí.
+
+
+## Copia en Hugging Face
+
+Cada cambio en `main` se copia solo a Hugging Face (un archivo por modelo, sin partes), con la misma huella SHA-256. Las apps descargan de ahí.
