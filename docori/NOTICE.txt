@@ -1,0 +1,3 @@
+PP-LCNet_x1_0_doc_ori (doc_orientation_classify), de PaddleX (https://github.com/PaddlePaddle/PaddleX).
+Copyright (c) PaddlePaddle Authors. Licencia Apache 2.0 (ver LICENSE.txt).
+Exportación ONNX sin cambios tomada de https://huggingface.co/EasyImageSharp/EasyImageSharp-models.
