@@ -1,0 +1,4 @@
+DDColor-tiny (ddcolor_paper_tiny), de piddnad/DDColor (https://github.com/piddnad/DDColor). Licencia Apache 2.0 (ver LICENSE.txt).
+Exportación ONNX de https://huggingface.co/edgetools/ddcolor (ddcolor-tiny-fp16.onnx).
+Cambio hecho aquí: esa exportación calculaba en 16 bits (muy lento en el teléfono: no hay operaciones de 16 bits en la CPU);
+se pasó todo a 32 bits y los pesos se guardan en 16 bits con un Cast al cargar (mismo resultado, 3 s en vez de 3 min).

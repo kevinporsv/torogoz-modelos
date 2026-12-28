@@ -156,6 +156,19 @@
       "entrada": "x float32 [1,3,224,224] RGB, normalización ImageNet; lado corto a 256 y recorte central de 224",
       "salida": "[1,4] probabilidades: la página está girada 0°, 90°, 180° o 270° en sentido horario",
       "notas": "Solo girar si la probabilidad es ≥ 0.8 (en pruebas con fotos variadas: 0 giros equivocados). Usar sobre la página ya recortada."
+    },
+    "ddcolor": {
+      "nombre": "Colorear fotos en blanco y negro (DDColor tiny)",
+      "archivo": "ddcolor/ddcolor_tiny.onnx",
+      "partes": 2,
+      "bytes": 135612400,
+      "sha256": "2d8271184b846896ba5484c9d5efb5f841d1b77a8932df73f83e5e4510629a73",
+      "version": 1,
+      "licencia": "Apache 2.0 (piddnad/DDColor)",
+      "origen": "https://github.com/piddnad/DDColor (ONNX de huggingface.co/edgetools/ddcolor, pasado a cálculo de 32 bits)",
+      "entrada": "input float32 [1,3,512,512] RGB 0..1: gris rehecho desde la L de Lab (a=b=0); sin normalizar",
+      "salida": "output float32 [1,2,512,512]: canales a y b de Lab (convención float de OpenCV); se agrandan y se juntan con la L original",
+      "notas": "Unos 3 s en CPU. Pesos en 16 bits, cálculo en 32."
     }
   }
 }
