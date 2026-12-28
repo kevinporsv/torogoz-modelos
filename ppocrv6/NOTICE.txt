@@ -1,0 +1,5 @@
+PP-OCRv6, de PaddleOCR (https://github.com/PaddlePaddle/PaddleOCR). Copyright (c) PaddlePaddle Authors. Licencia Apache 2.0 (ver LICENSE.txt).
+
+Cambios hechos aquí (preparar.py):
+- ppocrv6_rec_medium_latin.onnx: viene de PP-OCRv6_medium_rec; se quitaron los caracteres que no son latinos (de 18 709 a 109) y los pesos se guardan en 16 bits.
+- ppocrv6_det_small.onnx: viene de PP-OCRv6_small_det (exportación ONNX de RapidOCR); los pesos se guardan en 16 bits.
